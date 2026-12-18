@@ -15,9 +15,6 @@ Open `index.html` directly in a browser. No build step, package install, account
 ## Project files
 
 - `index.html` — the complete app.
-- `submission/Sample-Report.pdf` — a one-page sample result for the local portrait; the image itself is not included.
-- `submission/sample-report.html` — the editable source for the sample report.
-- `submission/write-up-prompts.md` — prompts for the candidate to answer in their own words. It is not the final write-up.
 
 ## Deployment
 
