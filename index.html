@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbf8f3" />
+    <title>Profile Photo Analyzer — DatePe</title>
+    <style>:root{--ink:#20211f;--muted:#777873;--paper:#fbf8f3;--card:#fffefa;--pink:#ee5579;--line:#e9e3db;--green:#34765f;--amber:#ad7426;--shadow:0 14px 44px #3325180c;}*{box-sizing:border-box;}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;}button,input{font:inherit;}button{cursor:pointer;}.top{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(26px,calc((100vw - 1080px) / 2));background:#fbf8f3dd;}.brand{display:flex;gap:11px;align-items:center;font-weight:750;font-size:19px;letter-spacing:-0.5px;}.logo{height:36px;width:36px;border-radius:12px;background:var(--pink);color:white;display:grid;place-items:center;font-size:20px;}.topnote{font-size:12px;color:var(--muted);}main{max-width:1050px;margin:54px auto 80px;padding:0 25px;}.eyebrow{text-transform:uppercase;letter-spacing:1.6px;font-weight:750;font-size:11px;color:var(--pink);}h1{font-size:clamp(32px,5vw,48px);letter-spacing:-2px;line-height:1.07;margin:12px 0;}.lead{color:var(--muted);max-width:620px;margin:14px 0 32px;}.layout{display:grid;grid-template-columns:1.03fr 0.97fr;gap:22px;align-items:start;}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);}.upload-card{padding:20px;}.drop{min-height:380px;border:1.5px dashed #ded5cb;border-radius:15px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;position:relative;overflow:hidden;background:#fdfbf8;transition:0.2s;}.drop.drag{border-color:var(--pink);background:#fff4f6;}.drop.has-image{padding:0;border:0;}.drop img{width:100%;height:100%;min-height:380px;max-height:560px;object-fit:contain;background:#f3efe9;border-radius:15px;}.empty{max-width:290px;}.upload-icon{margin:auto auto 15px;width:58px;height:58px;border-radius:18px;background:#fff0f3;color:var(--pink);font-size:25px;display:grid;place-items:center;}.empty h2{font-size:18px;margin:0 0 5px;}.empty p{font-size:13px;color:var(--muted);margin:0 0 18px;}.primary,.secondary{border:0;border-radius:10px;padding:11px 17px;font-weight:700;transition:0.15s;}.primary{background:var(--pink);color:white;box-shadow:0 5px 13px #ee557933;}.primary:hover{background:#df4168;transform:translateY(-1px);}.secondary{background:#f3eee8;color:#4a4945;}.secondary:hover{background:#ebe3da;}.hint{font-size:11px;color:#99958e;margin-top:12px;}.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 2px 0;}.file-name{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.right-card{padding:23px;min-height:460px;}.result-empty{min-height:410px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:25px;}.spark{font-size:28px;margin-bottom:9px;}.result-empty p{max-width:260px;font-size:13px;}.result{display:none;}.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}.result-head h2{font-size:17px;margin:0;}.badge{font-size:11px;padding:5px 10px;border-radius:20px;font-weight:750;}.badge.good{background:#e9f3ee;color:var(--green);}.badge.improve{background:#fff1dc;color:var(--amber);}.score-row{display:flex;align-items:center;gap:15px;margin:20px 0 15px;}.score{font-size:49px;line-height:1;font-weight:780;letter-spacing:-2px;}.score small{font-size:16px;color:#a29c93;letter-spacing:0;font-weight:500;}.score-copy{font-size:12px;color:var(--muted);}.meter{height:6px;border-radius:8px;background:#f0eae3;margin-bottom:20px;overflow:hidden;}.meter span{display:block;height:100%;background:var(--pink);border-radius:8px;transition:width 0.5s;}.verdict{font-size:13px;font-weight:750;margin:14px 0 0;color:var(--ink);}.explanation{font-size:12px;color:#575752;margin:0 0 18px;}.summary{font-size:13px;margin:0 0 12px;}.factors{display:grid;gap:12px;}.factor{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;}.factor-label{font-size:12px;font-weight:650;}.factor-val{font-size:11px;color:var(--muted);}.factor-track{grid-column:1/3;height:4px;border-radius:8px;background:#f0eae3;}.factor-track span{display:block;height:100%;background:#e4a1ae;border-radius:8px;}.section-title{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#8a857e;font-weight:750;margin:23px 0 8px;}.advice{margin:0;padding-left:17px;font-size:12px;color:#575752;}.advice li{padding:3px 0;}.signals-note{font-size:10px;color:#99958e;margin:17px 0 0;border-top:1px solid var(--line);padding-top:12px;}.footer-note{margin:23px 0 0;color:#908b83;font-size:11px;text-align:center;}.toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#252623;color:white;border-radius:10px;padding:10px 14px;font-size:12px;opacity:0;pointer-events:none;transition:0.2s;}.toasts.show{opacity:1;}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}@media (max-width:760px){main{margin-top:36px;}.layout{grid-template-columns:1fr;}.drop,.drop img{min-height:300px;}.right-card{min-height:350px;}.result-empty{min-height:280px;}.topnote{display:none;}}@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;scroll-behavior:auto !important;}}</style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand"><span class="logo">♥</span><span>DatePe</span></div>
+      <div class="topnote">A little more confidence for your first impression</div>
+    </header>
+    <main>
+      <div class="eyebrow">Your profile, thoughtfully</div>
+      <h1>Make your first photo<br />a little more you.</h1>
+      <p class="lead">Get practical feedback on clarity, light, framing and presentation. Your photo stays right here in your browser.</p>
+      <div class="layout">
+        <section class="card upload-card" aria-label="Upload a profile photo">
+          <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose or drop a photo to analyze">
+            <div class="empty" id="empty">
+              <div class="upload-icon">＋</div>
+              <h2>Start with a photo</h2>
+              <p>Choose a clear, recent picture where you feel like yourself.</p>
+              <button class="primary" id="choose">Choose a photo</button>
+              <div class="hint">JPG, PNG or WebP · up to 12 MB</div>
+            </div>
+            <img id="preview" alt="Your selected photo preview" hidden />
+          </div>
+          <input class="sr-only" id="file" type="file" accept="image/jpeg,image/png,image/webp" />
+          <div class="controls"><span class="file-name" id="filename">Nothing selected yet</span><button class="secondary" id="reset" hidden>Choose another</button></div>
+        </section>
+        <section class="card right-card" aria-live="polite" aria-label="Photo analysis results">
+          <div class="result-empty" id="placeholder">
+            <div>
+              <div class="spark">✦</div>
+              <strong>Your feedback will appear here</strong>
+              <p>We look at the photo itself: its lighting, clarity, composition and presentation.</p>
+            </div>
+          </div>
+          <div class="result" id="result">
+            <div class="result-head">
+              <h2>Profile photo check</h2>
+              <span class="badge" id="badge"></span>
+            </div>
+            <p class="verdict" id="verdict"></p>
+            <div class="score-row">
+              <div class="score"><span id="score">—</span><small>/10</small></div>
+              <div class="score-copy" id="scorecopy"></div>
+            </div>
+            <div class="meter"><span id="meter"></span></div>
+            <p class="summary" id="summary"></p>
+            <p class="explanation" id="explanation"></p>
+            <div class="factors" id="factors"></div>
+            <div class="section-title">A few ways to improve</div>
+            <ul class="advice" id="advice"></ul>
+            <p class="signals-note">The score measures visible image quality and framing, not attractiveness or a person’s identity. This browser-only tool cannot confirm face visibility, expression, background context, authenticity, recency, or safety. Review those yourself. Your photo stays in this browser and is not uploaded.</p>
+          </div>
+        </section>
+      </div>
+      <p class="footer-note">Kind feedback, clear choices. You decide what feels right for your profile.</p>
+    </main>
+    <div class="toasts" id="toast" role="status"></div>
+    <script>
+      // 1) Cache page elements and connect user actions.
+      const $ = (id) => document.getElementById(id),
+        drop = $("drop"),
+        file = $("file"),
+        preview = $("preview");
+      let currentUrl = null;
+      $("choose").addEventListener("click", (e) => {
+        e.stopPropagation();
+        file.click();
+      });
+      $("reset").addEventListener("click", () => file.click());
+      drop.addEventListener("click", (e) => {
+        if (e.target.tagName !== "BUTTON") file.click();
+      });
+      drop.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          file.click();
+        }
+      });
+      file.addEventListener("change", () => {
+        if (file.files[0]) loadFile(file.files[0]);
+      });
+      ["dragenter", "dragover"].forEach((t) =>
+        drop.addEventListener(t, (e) => {
+          e.preventDefault();
+          drop.classList.add("drag");
+        }),
+      );
+      ["dragleave", "drop"].forEach((t) =>
+        drop.addEventListener(t, (e) => {
+          e.preventDefault();
+          drop.classList.remove("drag");
+        }),
+      );
+      drop.addEventListener("drop", (e) => {
+        const f = e.dataTransfer.files[0];
+        if (f) loadFile(f);
+      });
+      // 2) Show short validation and image-loading messages.
+      function toast(s) {
+        const el = $("toast");
+        el.textContent = s;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2600);
+      }
+      // 3) Validate the selected file, preview it locally, then analyze it.
+      function loadFile(f) {
+        if (!/^image\/(jpeg|png|webp)$/.test(f.type)) {
+          toast("Please choose a JPG, PNG or WebP image.");
+          return;
+        }
+        if (f.size > 12 * 1024 * 1024) {
+          toast("This photo is over 12 MB. Please choose a smaller one.");
+          return;
+        }
+        if (currentUrl) URL.revokeObjectURL(currentUrl);
+        currentUrl = URL.createObjectURL(f);
+        preview.src = currentUrl;
+        preview.hidden = false;
+        $("empty").hidden = true;
+        drop.classList.add("has-image");
+        $("filename").textContent = f.name;
+        $("reset").hidden = false;
+        $("placeholder").hidden = true;
+        $("result").style.display = "block";
+        preview.onload = () => analyze(preview);
+        preview.onerror = () => toast("This image could not be opened. Try another photo.");
+      }
+      // 4) Measure image pixels, calculate the score, and render feedback.
+      function analyze(img) {
+        const c = document.createElement("canvas"),
+          ctx = c.getContext("2d", { willReadFrequently: true });
+        const scale = Math.min(1, 320 / Math.max(img.naturalWidth, img.naturalHeight));
+        c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+        c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        const { data } = ctx.getImageData(0, 0, c.width, c.height);
+        let lum = 0,
+          lum2 = 0,
+          sat = 0,
+          edge = 0,
+          n = 0,
+          gray = [];
+        for (let y = 0; y < c.height; y += 2) {
+          for (let x = 0; x < c.width; x += 2) {
+            const i = (y * c.width + x) * 4,
+              r = data[i] / 255,
+              g = data[i + 1] / 255,
+              b = data[i + 2] / 255,
+              L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            lum += L;
+            lum2 += L * L;
+            sat += Math.max(r, g, b) - Math.min(r, g, b);
+            gray.push(L);
+            if (x >= 2) {
+              const j = (y * c.width + x - 2) * 4,
+                prev = (0.2126 * data[j]) / 255 + (0.7152 * data[j + 1]) / 255 + (0.0722 * data[j + 2]) / 255;
+              edge += Math.abs(L - prev);
+            }
+            n++;
+          }
+        }
+        lum /= n;
+        sat /= n;
+        edge /= n;
+        const variance = Math.max(0, lum2 / n - lum * lum),
+          sharp = Math.min(1, edge * 4.5),
+          light = clamp(1 - Math.abs(lum - 0.52) * 1.55, 0, 1),
+          contrast = clamp(Math.sqrt(variance) * 2.6, 0, 1),
+          color = clamp(sat * 1.5, 0, 1);
+        const ratio = img.naturalWidth / img.naturalHeight;
+        let framing = ratio >= 0.62 && ratio <= 1.35 ? 0.84 : ratio < 0.62 ? 0.65 : 0.7;
+        const factors = [
+          ["Light & exposure", light],
+          ["Clarity & detail", sharp],
+          ["Contrast", contrast],
+          ["Colour balance", color],
+          ["Profile-friendly framing", framing],
+        ];
+        const total = clamp(Math.round((factors.reduce((a, x) => a + x[1], 0) / factors.length) * 8.6 + 1.2), 1, 10);
+        const ranked = [...factors].sort((a, b) => b[1] - a[1]);
+        const needsWork = [...factors].sort((a, b) => a[1] - b[1]);
+        const advice = [];
+        if (light < 0.65) advice.push(lum < 0.36 ? "Move toward a window or a brighter spot so your face and surroundings are easier to see." : "Avoid harsh direct sun; try soft shade or light from a window.");
+        if (sharp < 0.38) advice.push("Hold the camera steady, clean the lens and use a sharper, higher-resolution photo.");
+        if (contrast < 0.28) advice.push("Choose light and background tones that separate clearly from each other.");
+        if (color < 0.2) advice.push("Try natural daylight for more balanced, true-to-life colour.");
+        if (ratio < 0.62 || ratio > 1.35) advice.push("Try a portrait or square crop with a little space around you.");
+        if (advice.length === 0) advice.push("This photo is looking balanced. A relaxed expression and a simple background can make it feel even more welcoming.");
+        $("score").textContent = total;
+        $("scorecopy").textContent = "Photo quality score, not a rating of your looks.";
+        $("meter").style.width = total * 10 + "%";
+        const suitable = total >= 6;
+        $("badge").textContent = suitable ? "Suitable to consider" : "Retake recommended";
+        $("badge").className = "badge " + (suitable ? "good" : "improve");
+        $("verdict").textContent = suitable
+          ? "Verdict: This photo is suitable to consider for a profile based on its image quality."
+          : "Verdict: Retake this photo before using it as a profile picture; its image quality may make it harder to see clearly.";
+        $("summary").textContent = suitable
+          ? "The measured photo-quality signals are generally clear enough for profile use."
+          : "One or more measured photo-quality signals could make this image harder to view at a glance.";
+        $("explanation").textContent = `Why this score: strongest signal is ${ranked[0][0].toLowerCase()} (${Math.round(ranked[0][1] * 100)}%). The biggest opportunity is ${needsWork[0][0].toLowerCase()} (${Math.round(needsWork[0][1] * 100)}%). The score combines five pixel-based signals: light, detail, contrast, colour and framing.`;
+        $("factors").innerHTML = factors.map(([n, v]) => `<div class="factor"><span class="factor-label">${n}</span><span class="factor-val">${Math.round(v * 100)}%</span><div class="factor-track"><span style="width:${Math.round(v * 100)}%"></span></div></div>`).join("");
+        $("advice").innerHTML = advice.map((x) => `<li>${x}</li>`).join("");
+      }
+      // 5) Keep measurements inside the expected range.
+      function clamp(x, a, b) {
+        return Math.max(a, Math.min(b, x));
+      }
+    </script>
+  </body>
+</html>
